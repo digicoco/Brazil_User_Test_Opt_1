@@ -1,0 +1,726 @@
+/* ─────────────────────────────────────────────────────────
+   Design Tokens (Stencil-aligned CSS custom properties)
+   Using brandTheme from https://stencil.a2z.com/foundations/modern-brand
+   ───────────────────────────────────────────────────────── */
+:root {
+  /* Colors */
+  --color-primary: #002b5c;
+  --color-primary-hover: #003d80;
+  --color-primary-text: #ffffff;
+  --color-surface-bg: #ffffff;
+  --color-surface-secondary: #f5f7f9;
+  --color-neutral-00: #ffffff;
+  --color-neutral-10: #f5f7f9;
+  --color-neutral-30: #d9dce1;
+  --color-neutral-50: #8b919a;
+  --color-neutral-70: #232f3e;
+  --color-neutral-80: #161e2d;
+  --color-text-primary: #161e2d;
+  --color-text-secondary: #5f6670;
+  --color-border: #d9dce1;
+  --color-border-selected: #002b5c;
+  --color-success: #067d62;
+  --color-success-bg: #e6f7f3;
+  --color-error: #b3261e;
+  --color-error-bg: #fce8e6;
+  --color-warning-bg: #fef7e0;
+  --color-link: #0073bb;
+
+  /* Spacing */
+  --spacing-100: 4px;
+  --spacing-200: 8px;
+  --spacing-300: 12px;
+  --spacing-400: 16px;
+  --spacing-500: 20px;
+  --spacing-600: 24px;
+  --spacing-700: 32px;
+  --spacing-800: 40px;
+
+  /* Typography */
+  --font-family: 'Amazon Ember', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 22px;
+  --font-size-xxl: 26px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 24px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-elevated: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 200ms ease;
+}
+
+/* ─── Reset & Base ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-primary);
+  background: var(--color-neutral-10);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Phone Stage (page background behind the device) ─── */
+.phone-stage {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-700) var(--spacing-400);
+  background: radial-gradient(circle at 50% 30%, #2b3646 0%, #161e2d 70%);
+}
+
+/* ─── Phone Frame (device bezel) ─── */
+.phone-frame {
+  position: relative;
+  width: 393px;
+  height: 852px;
+  max-height: calc(100vh - 48px);
+  background: #0a0d12;
+  border-radius: 54px;
+  padding: 12px;
+  box-shadow:
+    0 0 0 2px #2a2f37,
+    0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* Notch / dynamic island */
+.phone-notch {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 126px;
+  height: 30px;
+  background: #0a0d12;
+  border-radius: 18px;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.phone-notch__speaker {
+  width: 44px;
+  height: 5px;
+  background: #1c2027;
+  border-radius: 3px;
+}
+
+.phone-notch__camera {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #1c2027;
+  box-shadow: inset 0 0 0 2px #10131a;
+}
+
+/* Home indicator */
+.phone-home-indicator {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 132px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.85);
+  z-index: 300;
+  pointer-events: none;
+}
+
+/* Screen (clips content to rounded corners, scroll container) */
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 44px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--color-surface-bg);
+  -webkit-overflow-scrolling: touch;
+}
+
+.phone-screen::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
+}
+
+/* ─── App Container (fills phone screen) ─── */
+.app-container {
+  width: 100%;
+  min-height: 100%;
+  background: var(--color-surface-bg);
+  position: relative;
+}
+
+.app-main {
+  padding-bottom: var(--spacing-400);
+}
+
+/* Give the sticky header room to clear the notch */
+.phone-screen .app-header {
+  padding-top: 44px;
+}
+
+/* ─── Pinned bottom action bar (content scrolls behind it) ─── */
+.phone-action-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 50;
+  padding: var(--spacing-300) var(--spacing-400) var(--spacing-600);
+  background: var(--color-surface-bg);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.07);
+}
+
+/* ─── App Header ─── */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-300) var(--spacing-400);
+  background: var(--color-neutral-00);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.app-header__left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-300);
+}
+
+.app-header__menu,
+.app-header__search {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-primary);
+  padding: var(--spacing-200);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+}
+
+.app-header__menu:hover,
+.app-header__search:hover {
+  background: var(--color-neutral-10);
+}
+
+.app-header__logo {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-neutral-70);
+}
+
+.app-header__logo-divider {
+  color: var(--color-neutral-50);
+  margin: 0 2px;
+  font-weight: var(--font-weight-regular);
+}
+
+/* ─── Screen Layout ─── */
+.screen {
+  padding: var(--spacing-500) var(--spacing-400);
+  animation: fadeIn var(--transition-normal);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.screen__title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-tight);
+  margin-bottom: var(--spacing-500);
+}
+
+.screen__subtitle {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-normal);
+  margin-bottom: var(--spacing-400);
+  margin-top: var(--spacing-500);
+}
+
+/* ─── Info Card ─── */
+.info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-400);
+  background: var(--color-neutral-10);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-400);
+  margin-bottom: var(--spacing-400);
+}
+
+.info-card__content {
+  flex: 1;
+}
+
+.info-card__headline {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-200);
+}
+
+.info-card__body {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-300);
+  line-height: var(--line-height-normal);
+}
+
+.info-card__illustration {
+  flex-shrink: 0;
+  width: 92px;
+  align-self: flex-end;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.info-card__illustration-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ─── Link Button ─── */
+.link-button {
+  background: none;
+  border: none;
+  color: var(--color-link);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.link-button:hover {
+  color: var(--color-primary);
+}
+
+/* ─── Radio Card ─── */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-300);
+}
+
+.radio-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-300);
+  padding: var(--spacing-400);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  background: var(--color-neutral-00);
+}
+
+.radio-card:hover {
+  border-color: var(--color-neutral-50);
+}
+
+.radio-card--selected {
+  border-color: var(--color-border-selected);
+  box-shadow: 0 0 0 1px var(--color-border-selected);
+}
+
+.radio-card__header {
+  display: flex;
+  gap: var(--spacing-300);
+  align-items: flex-start;
+}
+
+.radio-card__input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.radio-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+}
+
+.radio-card__title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.radio-card__description {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
+}
+
+.radio-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-200);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  padding: var(--spacing-100) var(--spacing-200);
+  border-radius: var(--radius-sm);
+  width: fit-content;
+}
+
+.radio-card__badge--in-person {
+  background: var(--color-neutral-10);
+  color: var(--color-text-secondary);
+}
+
+.radio-card__badge--virtual {
+  background: #e8f4fd;
+  color: #0073bb;
+}
+
+/* ─── Appointment Card ─── */
+.appointment-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-300);
+}
+
+.appointment-card {
+  display: flex;
+  gap: var(--spacing-300);
+  padding: var(--spacing-400);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  background: var(--color-neutral-00);
+}
+
+.appointment-card:hover {
+  border-color: var(--color-neutral-50);
+}
+
+.appointment-card--selected {
+  border-color: var(--color-border-selected);
+  box-shadow: 0 0 0 1px var(--color-border-selected);
+}
+
+.appointment-card__radio {
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.appointment-card__input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.appointment-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-300);
+  flex: 1;
+}
+
+.appointment-card__date {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.appointment-card__detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
+}
+
+.appointment-card__label {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+}
+
+.appointment-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-200);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  padding: var(--spacing-100) var(--spacing-200);
+  border-radius: var(--radius-sm);
+  width: fit-content;
+}
+
+.appointment-card__badge--in-person {
+  background: var(--color-neutral-10);
+  color: var(--color-text-secondary);
+}
+
+.appointment-card__badge--virtual {
+  background: #e8f4fd;
+  color: #0073bb;
+}
+
+/* ─── Buttons ─── */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-300) var(--spacing-500);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  font-family: var(--font-family);
+  cursor: pointer;
+  border: none;
+  transition: background var(--transition-fast), opacity var(--transition-fast);
+  min-height: 44px;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.btn--primary:hover:not(.btn--disabled) {
+  background: var(--color-primary-hover);
+}
+
+.btn--secondary {
+  background: var(--color-neutral-00);
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+
+.btn--secondary:hover {
+  background: var(--color-neutral-10);
+}
+
+.btn--full-width {
+  width: 100%;
+}
+
+.btn--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ─── Bottom Action Bar ─── */
+.bottom-action-bar {
+  margin-top: var(--spacing-600);
+  padding-top: var(--spacing-400);
+}
+
+/* ─── Back Link ─── */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-200);
+  background: none;
+  border: none;
+  color: var(--color-link);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  padding: var(--spacing-200) 0;
+  margin-bottom: var(--spacing-300);
+  min-height: 44px;
+}
+
+.back-link:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* ─── Validation Error ─── */
+.validation-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-200);
+  padding: var(--spacing-300);
+  background: var(--color-error-bg);
+  border-radius: var(--radius-sm);
+  margin-top: var(--spacing-400);
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+
+.validation-error svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ─── Success Banner ─── */
+.success-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-300);
+  padding: var(--spacing-400);
+  background: var(--color-success-bg);
+  border-radius: var(--radius-md);
+  margin-top: var(--spacing-400);
+}
+
+.success-banner__icon {
+  flex-shrink: 0;
+  color: var(--color-success);
+}
+
+.success-banner__text {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-success);
+}
+
+/* ─── Transition Banner ─── */
+.transition-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-300);
+  padding: var(--spacing-400);
+  background: var(--color-success-bg);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-400);
+}
+
+.transition-banner__icon {
+  flex-shrink: 0;
+  color: var(--color-success);
+  margin-top: 2px;
+}
+
+.transition-banner__text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-normal);
+}
+
+/* ─── Modal ─── */
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn var(--transition-fast);
+}
+
+.modal-container {
+  background: var(--color-neutral-00);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: var(--spacing-600);
+  padding-bottom: var(--spacing-800);
+  width: 100%;
+  max-height: 80%;
+  overflow-y: auto;
+  animation: slideUp var(--transition-normal);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.modal-container__title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-500);
+}
+
+.modal-container__paragraph {
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
+  margin-bottom: var(--spacing-400);
+}
+
+/* ─── Moderator Card ─── */
+.moderator-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-400);
+  background: var(--color-warning-bg);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-400);
+  margin-bottom: var(--spacing-400);
+}
+
+.moderator-card__content {
+  flex: 1;
+}
+
+.moderator-card__content p {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
+}
+
+.moderator-card__icon {
+  flex-shrink: 0;
+  color: var(--color-neutral-50);
+}
+
+/* ─── Utility ─── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
